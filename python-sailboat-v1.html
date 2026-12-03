@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 2: Original Sailboat Scene | Hadley Swanson</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+            max-height: 400px;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #333;
+        }
+        .project-highlight {
+            background: #eef2f7;
+            padding: 15px;
+            border-left: 4px solid #0056b3;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav style="margin-bottom: 15px;">
+            <a href="index.html" style="margin-right: 15px; text-decoration: none; font-weight: bold;">About Me</a>
+            <a href="python-house.html" style="margin-right: 15px; text-decoration: none; font-weight: bold;">Project 1: House</a>
+            <a href="python-sailboat-v1.html" style="margin-right: 15px; text-decoration: none; font-weight: bold;">Project 2: Sailboat</a>
+            <a href="python-sailboat.html" style="text-decoration: none; font-weight: bold;">Project 3: Enhanced Sailboat</a>
+        </nav>
+
+        <h1>Project 2: Sailboat on the Ocean Scene</h1>
+        <hr>
+        <p><a href="index.html">&larr; Back to About Me</a></p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Project Overview</h2>
+            <p>
+                This project introduces reusable geometric helper functions using Python's <code>turtle</code> 
+                graphics library. It combines custom shape functions to build a scenic seascape with a sailboat, 
+                a multi-circle cloud, a sun on the horizon, and a small island.
+            </p>
+            <img src="Images/sailboat-v1.png" alt="Original Sailboat Scene Output" class="project-image">
+        </section>
+
+        <section class="project-highlight">
+            <h3>Key Programming Features</h3>
+            <ul>
+                <li><strong>Shape Helper Functions:</strong> Built reusable functions for rectangles, squares, triangles, circles, and regular polygons.</li>
+                <li><strong>Coordinate Navigation:</strong> Created a <code>jump_to(t, x, y)</code> helper function to position elements cleanly without leaving stray lines.</li>
+                <li><strong>Layered Composition:</strong> Sequenced background and foreground shapes to layer the sun behind the ocean horizon.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Sample Code Snippet</h2>
+            <p>Here is the scene composition function that brings all the helper shapes together:</p>
+            <pre><code>def draw_scene(t):
+    """Draw a colorful scene with various shapes"""
+    screen = t.getscreen()
+    screen.bgcolor("skyblue")
+
+    # Draw sun on horizon - circle behind water
+    jump_to(t, -150, 50)
+    draw_circle(t, 150, "yellow")
+
+    # Draw ocean - large rectangle
+    jump_to(t, -350, -60)
+    draw_rectangle(t, 700, 300, "navyblue")
+
+    # Draw a small green island - triangle
+    jump_to(t, 240, -60)
+    draw_triangle(t, 50, "forestgreen")</code></pre>
+        </section>
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2026 Hadley Swanson. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

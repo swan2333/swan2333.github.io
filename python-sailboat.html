@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Sailboat Project | Hadley Swanson</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Extra styling for code display */
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+            max-height: 400px;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #333;
+        }
+        .project-highlight {
+            background: #eef2f7;
+            padding: 15px;
+            border-left: 4px solid #0056b3;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Navigation Menu -->
+        <nav style="margin-bottom: 15px;">
+            <a href="index.html" style="margin-right: 15px; text-decoration: none; font-weight: bold;">About Me</a>
+            <a href="python-house.html" style="margin-right: 15px; text-decoration: none; font-weight: bold;">Project 1: House</a>
+            <a href="python-sailboat-v1.html" style="margin-right: 15px; text-decoration: none; font-weight: bold;">Project 2: Sailboat</a>
+            <a href="python-sailboat.html" style="text-decoration: none; font-weight: bold;">Project 3: Enhanced Sailboat</a>
+        </nav>
+
+        <h1>Enhanced Sailboat & Ocean Scene</h1>
+        <hr>
+        <p><a href="index.html">&larr; Back to About Me</a></p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Project Overview</h2>
+            <p>
+                This project refactors basic drawing commands into modular, reusable Python functions using the 
+                <code>turtle</code> graphics library. It transitions from a single static sailboat to a dynamic, 
+                parameterized ocean scene featuring multiple boats of varying sizes, detailed waves, and custom clouds.
+            </p>
+            <img src="Images/sailboat-enhanced.png" alt="Enhanced Sailboat Scene Output" class="project-image">
+        </section>
+
+        <section class="project-highlight">
+            <h3>Key Programming Features</h3>
+            <ul>
+                <li><strong>Modular Functions:</strong> Created reusable functions for rectangles, squares, triangles, circles, and curves.</li>
+                <li><strong>Parameters:</strong> Used `x`, `y`, and `size` parameters to easily scale and position multiple sailboats and clouds.</li>
+                <li><strong>Mathematical Curves:</strong> Leveraged the `math` library (`math.sin`) to generate smooth, natural-looking ocean waves.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Sample Code Snippet</h2>
+            <p>Here is an excerpt from the function used to draw scalable sailboats:</p>
+            <pre><code>def draw_sailboat(t, x, y, size=1):
+    """Draw a reusable sailboat at a chosen position and size."""
+
+    # Draw the mast
+    jump_to(t, x, y)
+    t.setheading(0)
+    draw_rectangle(t, 3 * size, 150 * size, "saddlebrown")
+
+    # Draw the sail
+    jump_to(t, x, y)
+    t.fillcolor("white")
+    t.begin_fill()
+    t.goto(x - 70 * size, y - 80 * size)
+    t.goto(x, y - 80 * size)
+    t.goto(x, y)
+    t.end_fill()
+
+    # Draw the hull
+    jump_to(t, x - 70 * size, y - 120 * size)
+    t.fillcolor("saddlebrown")
+    t.begin_fill()
+    t.goto(x + 70 * size, y - 120 * size)
+    t.goto(x + 50 * size, y - 150 * size)
+    t.goto(x - 50 * size, y - 150 * size)
+    t.goto(x - 70 * size, y - 120 * size)
+    t.end_fill()</code></pre>
+        </section>
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2026 Hadley Swanson. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

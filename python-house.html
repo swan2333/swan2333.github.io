@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 1: House & Nature Scene | Hadley Swanson</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+            max-height: 400px;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #333;
+        }
+        .project-highlight {
+            background: #eef2f7;
+            padding: 15px;
+            border-left: 4px solid #0056b3;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav style="margin-bottom: 15px;">
+            <a href="index.html" style="margin-right: 15px; text-decoration: none; font-weight: bold;">About Me</a>
+            <a href="python-house.html" style="margin-right: 15px; text-decoration: none; font-weight: bold;">Project 1: House</a>
+            <a href="python-sailboat-v1.html" style="margin-right: 15px; text-decoration: none; font-weight: bold;">Project 2: Sailboat</a>
+            <a href="python-sailboat.html" style="text-decoration: none; font-weight: bold;">Project 3: Enhanced Sailboat</a>
+        </nav>
+
+        <h1>Project 1: House & Nature Scene</h1>
+        <hr>
+        <p><a href="index.html">&larr; Back to About Me</a></p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Project Overview</h2>
+            <p>
+                This project uses Python's <code>turtle</code> graphics library to create a natural landscape 
+                featuring a house, walkway stones, a tree with a bird, and a sun. It demonstrates core programming 
+                fundamentals including variables, loops, fill colors, and conditional logic.
+            </p>
+            <img src="Images/house-drawing.png" alt="Python House and Nature Scene Output" class="project-image">
+        </section>
+
+        <section class="project-highlight">
+            <h3>Key Programming Features</h3>
+            <ul>
+                <li><strong>Variables & Setup:</strong> Configured sky color, grass color, and sun attributes using variables.</li>
+                <li><strong>Loops:</strong> Used <code>for</code> loops to efficiently draw repeated shapes like the house body and roof.</li>
+                <li><strong>Conditionals:</strong> Implemented an <code>if/else</code> statement to dynamically adjust the sun's color based on its size.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Sample Code Snippet</h2>
+            <p>Here is an excerpt from the script showing the conditional statement and sun generation:</p>
+            <pre><code># Conditional statement for the sun color
+if sun_size > 40:
+    color("yellow")
+else:
+     color("orange")
+
+# Draw sun - circle
+penup()
+goto(130,130)
+pendown()
+begin_fill()
+circle(50)
+end_fill()</code></pre>
+        </section>
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2026 Hadley Swanson. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
